@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Генератор паролей онлайн – надёжные случайные пароли</title>
+<meta name="description" content="Бесплатный генератор надёжных паролей прямо в браузере. Выбирайте длину, символы и параметры. Пароли нигде не сохраняются и не отправляются.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://USERNAME.github.io/REPO/ru/">
+<link rel="alternate" hreflang="en" href="https://USERNAME.github.io/REPO/">
+<link rel="alternate" hreflang="ru" href="https://USERNAME.github.io/REPO/ru/">
+<link rel="alternate" hreflang="x-default" href="https://USERNAME.github.io/REPO/">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Password Generator">
+<meta property="og:title" content="Генератор паролей онлайн – надёжные случайные пароли">
+<meta property="og:description" content="Бесплатный генератор надёжных паролей прямо в браузере. Выбирайте длину, символы и параметры. Пароли нигде не сохраняются и не отправляются.">
+<meta property="og:url" content="https://USERNAME.github.io/REPO/ru/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://USERNAME.github.io/REPO/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Генератор паролей онлайн – надёжные случайные пароли">
+<meta name="twitter:description" content="Бесплатный генератор надёжных паролей прямо в браузере. Выбирайте длину, символы и параметры. Пароли нигде не сохраняются и не отправляются.">
+<meta name="twitter:image" content="https://USERNAME.github.io/REPO/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Генератор паролей", "url": "https://USERNAME.github.io/REPO/ru/", "description": "Бесплатный генератор надёжных паролей прямо в браузере. Выбирайте длину, символы и параметры. Пароли нигде не сохраняются и не отправляются.", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "ru", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="relative flex min-h-screen flex-col items-center justify-center overflow-x-hidden bg-bg px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))] font-sans text-base leading-normal text-fg antialiased transition-colors">
+
+<div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+  <span class="shape text-6xl" style="left:8%;--d:24s;--y:0s">*</span>
+  <span class="shape text-5xl" style="left:24%;--d:28s;--y:-8s">*</span>
+  <span class="shape text-6xl" style="left:40%;--d:32s;--y:-16s">*</span>
+  <span class="shape text-5xl" style="left:56%;--d:24s;--y:-4s">*</span>
+  <span class="shape text-6xl" style="left:72%;--d:28s;--y:-12s">*</span>
+  <span class="shape text-5xl" style="left:88%;--d:32s;--y:-20s">*</span>
+</div>
+
+<div class="relative z-10 w-full max-w-md">
+  <header class="mb-4 flex items-center justify-between gap-3 px-2 xs:px-3">
+    <div class="min-w-0">
+      <h1 class="text-xl font-bold leading-tight tracking-tight xs:text-2xl" data-i18n="title">Генератор паролей</h1>
+      <p class="mt-1 text-xs leading-snug text-muted" data-i18n="sub">Безопасность в деталях</p>
+    </div>
+    <div class="flex shrink-0 items-center gap-0.5 rounded-lg border border-line bg-sub p-1">
+      <nav class="flex gap-0.5" aria-label="Language"><a href="../" hreflang="en" lang="en" class="inline-flex h-8 min-w-9 items-center justify-center rounded-md px-2 text-xs font-semibold tracking-wide text-muted transition-colors hover:text-fg aria-[current=page]:bg-primary aria-[current=page]:text-white xs:min-w-10 xs:px-3">EN</a><a href="./" hreflang="ru" lang="ru" class="inline-flex h-8 min-w-9 items-center justify-center rounded-md px-2 text-xs font-semibold tracking-wide text-muted transition-colors hover:text-fg aria-[current=page]:bg-primary aria-[current=page]:text-white xs:min-w-10 xs:px-3" aria-current="page">RU</a></nav>
+      <i class="mx-1 h-4 w-px bg-line2" aria-hidden="true"></i>
+      <button class="icon-btn h-8 w-8 rounded-md" id="theme" type="button"></button>
+    </div>
+  </header>
+
+  <main class="rounded-xl border border-line bg-surface p-6 shadow-lg backdrop-blur-md">
+    <noscript><p class="mb-4 rounded-lg border border-line bg-sub p-3 text-sm text-muted">Для создания паролей в браузере нужен JavaScript. Включите JavaScript и перезагрузите страницу.</p></noscript>
+    <div class="relative flex min-h-16 items-center gap-2 rounded-lg border border-line bg-sub py-3 pl-4 pr-3 transition-colors hover:border-line2 data-[copied]:!border-ok-line data-[copied]:!bg-ok-bg" id="box">
+      <span class="pointer-events-none absolute -top-3 right-3 translate-y-1 scale-95 rounded-md bg-inv px-2 py-1 text-xs font-medium text-inv-fg opacity-0 shadow-lg transition data-[show]:translate-y-0 data-[show]:scale-100 data-[show]:opacity-100" id="toast" role="status" aria-live="polite"></span>
+      <p id="pw" class="min-w-0 flex-1 cursor-pointer select-all overflow-x-auto overflow-y-hidden whitespace-nowrap font-mono text-xl font-medium tracking-wide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden data-[mask]:tracking-widest data-[mask]:text-muted data-[empty]:cursor-default data-[empty]:select-none data-[empty]:whitespace-normal data-[empty]:font-sans data-[empty]:text-sm data-[empty]:font-normal data-[empty]:tracking-normal data-[empty]:text-muted data-[err]:!text-bad"></p>
+      <i class="mx-0.5 h-6 w-px shrink-0 bg-line2" aria-hidden="true"></i>
+      <button class="icon-btn" id="mask" type="button" aria-pressed="false"></button>
+      <button class="icon-btn" id="copy" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+      </button>
+    </div>
+    <span class="sr-only" id="status" role="status" aria-live="polite"></span>
+
+    <div class="mt-4">
+      <div class="h-1 overflow-hidden rounded-full bg-track"><i id="bar" class="block h-full w-0 rounded-full bg-bad transition-[width,background-color] duration-300"></i></div>
+      <div class="mt-2 flex items-center justify-between gap-2 text-xs tabular-nums text-muted"><span id="lvl" class="font-semibold text-fg"></span><span id="ent"></span></div>
+    </div>
+
+    <div class="my-6 h-px bg-line"></div>
+
+    <div class="mb-2 flex items-center justify-between">
+      <label for="lenNum" id="lenLabel" class="text-sm font-semibold" data-i18n="len">Длина пароля</label>
+      <div class="flex items-center gap-1">
+        <button type="button" id="lenMinus" aria-label="−" class="h-10 w-10 touch-manipulation select-none rounded-lg border border-line bg-sub text-lg font-semibold leading-none text-fg transition-colors [-webkit-touch-callout:none] enabled:hover:bg-hover enabled:active:scale-95 data-[lim]:opacity-40">−</button>
+        <input id="lenNum" type="number" inputmode="numeric" min="8" max="128" value="15" class="h-10 w-14 rounded-lg border border-transparent bg-tint text-center text-sm font-bold tabular-nums text-primary [appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none">
+        <button type="button" id="lenPlus" aria-label="+" class="h-10 w-10 touch-manipulation select-none rounded-lg border border-line bg-sub text-lg font-semibold leading-none text-fg transition-colors [-webkit-touch-callout:none] enabled:hover:bg-hover enabled:active:scale-95 data-[lim]:opacity-40">+</button>
+      </div>
+    </div>
+    <input id="len" class="range" type="range" min="8" max="128" value="15" aria-labelledby="lenLabel">
+    <div class="mt-1 flex justify-between text-xs font-medium text-muted"><span>8</span><span>128</span></div>
+    <p class="mt-2 text-xs leading-snug text-bad" id="lenMsg" role="alert" hidden></p>
+
+    <span class="mb-2 mt-6 block text-sm font-semibold" data-i18n="charset">Набор символов</span>
+    <div class="grid grid-cols-4 gap-2">
+      <button type="button" id="lower" aria-pressed="true" class="flex h-14 flex-col items-center justify-center gap-1 rounded-lg border border-line bg-surface font-mono text-base font-semibold text-muted transition-colors hover:border-line2 hover:bg-sub aria-pressed:border-tint-b aria-pressed:bg-tint aria-pressed:text-primary">abc<span class="font-sans text-xs font-medium" data-i18n="lower">Строчные</span></button>
+      <button type="button" id="upper" aria-pressed="true" class="flex h-14 flex-col items-center justify-center gap-1 rounded-lg border border-line bg-surface font-mono text-base font-semibold text-muted transition-colors hover:border-line2 hover:bg-sub aria-pressed:border-tint-b aria-pressed:bg-tint aria-pressed:text-primary">ABC<span class="font-sans text-xs font-medium" data-i18n="upper">Заглавные</span></button>
+      <button type="button" id="digits" aria-pressed="true" class="flex h-14 flex-col items-center justify-center gap-1 rounded-lg border border-line bg-surface font-mono text-base font-semibold text-muted transition-colors hover:border-line2 hover:bg-sub aria-pressed:border-tint-b aria-pressed:bg-tint aria-pressed:text-primary">123<span class="font-sans text-xs font-medium" data-i18n="digits">Цифры</span></button>
+      <button type="button" id="syms" aria-pressed="true" class="flex h-14 flex-col items-center justify-center gap-1 rounded-lg border border-line bg-surface font-mono text-base font-semibold text-muted transition-colors hover:border-line2 hover:bg-sub aria-pressed:border-tint-b aria-pressed:bg-tint aria-pressed:text-primary">#$@<span class="font-sans text-xs font-medium" data-i18n="syms">Символы</span></button>
+    </div>
+
+    <div class="mt-4">
+      <button type="button" id="advBtn" aria-expanded="false" aria-controls="advPanel" class="group peer flex w-full items-center justify-between rounded-lg border border-transparent bg-sub px-3 py-2 text-sm font-medium text-muted transition-colors hover:border-line hover:text-fg">
+        <span class="inline-flex items-center gap-2"><span data-i18n="adv">Дополнительно</span><span class="rounded-md bg-tint px-2 py-0.5 text-xs font-semibold text-primary empty:hidden" id="advCount"></span></span>
+        <svg class="h-4 w-4 shrink-0 transition-transform group-aria-expanded:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div id="advPanel" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 peer-aria-expanded:grid-rows-[1fr]"><div class="overflow-hidden"><div class="flex flex-col gap-2 pt-2">
+        <label class="flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg border border-line bg-sub px-3 py-2 hover:border-line2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40"><span class="flex flex-col"><span class="text-sm font-medium leading-snug" data-i18n="op">Произносимый</span><span class="mt-0.5 text-xs text-muted" data-i18n="opd">Легче читать и вводить, но слабее в пересчёте на символ</span></span><span class="relative h-5 w-9 shrink-0"><input type="checkbox" id="optPron" class="absolute h-0 w-0 opacity-0"><span class="toggle"></span></span></label>
+        <label class="flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg border border-line bg-sub px-3 py-2 hover:border-line2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40"><span class="flex flex-col"><span class="text-sm font-medium leading-snug" data-i18n="o1">Без повторов символов</span><span class="mt-0.5 text-xs text-muted" data-i18n="o1d">Каждый символ встречается не более одного раза</span></span><span class="relative h-5 w-9 shrink-0"><input type="checkbox" id="optUnique" class="absolute h-0 w-0 opacity-0"><span class="toggle"></span></span></label>
+        <label class="flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg border border-line bg-sub px-3 py-2 hover:border-line2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40"><span class="flex flex-col"><span class="text-sm font-medium leading-snug" data-i18n="o2">Без одинаковых подряд</span><span class="mt-0.5 text-xs text-muted" data-i18n="o2d">Исключает пары вроде «aa» или «11»</span></span><span class="relative h-5 w-9 shrink-0"><input type="checkbox" id="optNoAdj" class="absolute h-0 w-0 opacity-0"><span class="toggle"></span></span></label>
+        <label class="flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg border border-line bg-sub px-3 py-2 hover:border-line2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40"><span class="flex flex-col"><span class="text-sm font-medium leading-snug" data-i18n="o3">Без похожих символов</span><span class="mt-0.5 text-xs text-muted" data-i18n="o3d">Убирает 0, O, o, 1, l, I для удобного чтения</span></span><span class="relative h-5 w-9 shrink-0"><input type="checkbox" id="optNoSimilar" class="absolute h-0 w-0 opacity-0"><span class="toggle"></span></span></label>
+        <label class="flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg border border-line bg-sub px-3 py-2 hover:border-line2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40"><span class="flex flex-col"><span class="text-sm font-medium leading-snug" data-i18n="o4">Только простые символы</span><span class="mt-0.5 text-xs text-muted" data-i18n="o4d">Оставляет !@#$%^&amp;*_-+= без скобок и кавычек</span></span><span class="relative h-5 w-9 shrink-0"><input type="checkbox" id="optSimpleSyms" class="absolute h-0 w-0 opacity-0"><span class="toggle"></span></span></label>
+        <label class="flex cursor-pointer select-none items-center justify-between gap-3 rounded-lg border border-line bg-sub px-3 py-2 hover:border-line2 has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-40"><span class="flex flex-col"><span class="text-sm font-medium leading-snug" data-i18n="o5">Начинать с буквы</span><span class="mt-0.5 text-xs text-muted" data-i18n="o5d">Первый символ всегда буква (если буквы включены)</span></span><span class="relative h-5 w-9 shrink-0"><input type="checkbox" id="optStartLetter" class="absolute h-0 w-0 opacity-0"><span class="toggle"></span></span></label>
+      </div></div></div>
+    </div>
+
+    <button id="gen" type="button" class="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary text-base font-semibold text-white shadow-md transition-colors enabled:hover:bg-primary-h enabled:active:translate-y-px disabled:cursor-not-allowed disabled:bg-off disabled:shadow-none">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+      <span data-i18n="gen">Сгенерировать</span>
+    </button>
+    <p class="mt-3 text-center text-xs text-muted [@media(hover:none)]:hidden [&_kbd]:rounded-md [&_kbd]:border [&_kbd]:border-line [&_kbd]:bg-sub [&_kbd]:px-1 [&_kbd]:font-mono [&_kbd]:text-fg"><span id="hint"></span></p>
+  </main>
+  <p class="mt-4 flex items-center justify-center gap-2 text-xs text-muted"><span data-i18n="local">Ничего не отправляется в сеть</span></p>
+<article class="mt-8 space-y-6 px-2 text-sm leading-relaxed text-muted xs:px-3"><section><h2 class="mb-2 text-base font-semibold text-fg">Как создать надёжный пароль</h2><p>Длина важнее сложности. Каждый дополнительный символ во много раз увеличивает число попыток, которые нужны взломщику, поэтому берите не меньше 15 символов и смешивайте буквы, цифры и знаки. Для каждого аккаунта используйте свой пароль и храните их в менеджере паролей.</p></section><section><h2 class="mb-2 text-base font-semibold text-fg">Безопасен ли генератор?</h2><p>Пароли создаются локально в вашем браузере через Web Crypto API (crypto.getRandomValues). Они не отправляются на сервер, не сохраняются и не записываются в журналы. На сайте нет рекламы, трекеров и сторонних скриптов.</p></section><section><h2 class="mb-2 text-base font-semibold text-fg">Частые вопросы</h2><div class="space-y-2"><details class="group rounded-lg border border-line bg-surface px-3 py-2"><summary class="cursor-pointer select-none font-medium text-fg">Какой длины должен быть пароль?</summary><p class="mt-2">Для важных аккаунтов не короче 15 символов. Для почты, банка и менеджера паролей лучше 20 и больше.</p></details><details class="group rounded-lg border border-line bg-surface px-3 py-2"><summary class="cursor-pointer select-none font-medium text-fg">Что означают биты под шкалой надёжности?</summary><p class="mt-2">Это энтропия, то есть количество случайности в пароле. Каждый лишний бит удваивает число нужных попыток. От 80 бит и выше пароль считается надёжным.</p></details><details class="group rounded-lg border border-line bg-surface px-3 py-2"><summary class="cursor-pointer select-none font-medium text-fg">Что такое произносимый пароль?</summary><p class="mt-2">Режим, в котором пароль собирается из пар согласных и гласных с несколькими цифрами или знаками. Его легче читать и вводить, но он слабее в пересчёте на символ, поэтому берите его подлиннее.</p></details><details class="group rounded-lg border border-line bg-surface px-3 py-2"><summary class="cursor-pointer select-none font-medium text-fg">Сохраняются ли мои настройки?</summary><p class="mt-2">Только длина, наборы символов, параметры и тема, в локальном хранилище браузера. Сам пароль нигде не сохраняется.</p></details></div></section></article>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+
+  /* ---------- constants (one place for every magic number) ---------- */
+  var MIN=8,MAX=128;                 /* password length limits */
+  var HOLD_DELAY=400,HOLD_RATE=70;   /* ms: press-and-hold on − / + */
+  var MSG_MS=3500,TOAST_MS=1600;     /* ms: length message, "copied" toast */
+
+  /* ---------- i18n ---------- */
+  var I18N={
+    en:{title:"Password Generator",sub:"Secure by design",len:"Password length",charset:"Character set",lower:"Lowercase",upper:"Uppercase",digits:"Digits",syms:"Symbols",adv:"Advanced options",
+      o1:"No repeated characters",o1d:"Each character appears at most once",o2:"No adjacent duplicates",o2d:"Avoids consecutive pairs like \"aa\" or \"11\"",
+      o3:"Exclude similar characters",o3d:"Removes 0, O, o, 1, l, I for easier reading",o4:"Basic symbols only",o4d:"Keeps !@#$%^&*_-+= without brackets or quotes",
+      o5:"Start with a letter",o5d:"First character is always a letter (if letters are enabled)",gen:"Generate",hint:"<kbd>Space</kbd> new · {key} copy · <kbd>H</kbd> hide · <kbd>←</kbd><kbd>→</kbd> length",
+      op:"Pronounceable",opd:"Easier to read and type, but weaker per character",
+      minMsg:"Minimum is 8 characters: a shorter password is not secure",maxMsg:"Maximum is 128 characters",
+      nocrypto:"Secure random numbers are not available in this browser (crypto.getRandomValues), so a password cannot be generated. Update your browser or try another one.",
+      local:"Nothing is sent over the network",copy:"Copy",copied:"Copied to clipboard",hide:"Hide password",show:"Show password",
+      weak:"Weak",medium:"Medium",strong:"Strong",bits:"bits",empty:"Select at least one character set",uniq:"Unique mode requires at least {n} characters ({m} available)",
+      toDark:"Switch to dark theme",toLight:"Switch to light theme",newpw:"New password, {n} characters"},
+    ru:{title:"Генератор паролей",sub:"Безопасность в деталях",len:"Длина пароля",charset:"Набор символов",lower:"Строчные",upper:"Заглавные",digits:"Цифры",syms:"Символы",adv:"Дополнительно",
+      o1:"Без повторов символов",o1d:"Каждый символ встречается не более одного раза",o2:"Без одинаковых подряд",o2d:"Исключает пары вроде «aa» или «11»",
+      o3:"Без похожих символов",o3d:"Убирает 0, O, o, 1, l, I для удобного чтения",o4:"Только простые символы",o4d:"Оставляет !@#$%^&*_-+= без скобок и кавычек",
+      o5:"Начинать с буквы",o5d:"Первый символ всегда буква (если буквы включены)",gen:"Сгенерировать",hint:"<kbd>Пробел</kbd> новый · {key} копировать · <kbd>H</kbd> скрыть · <kbd>←</kbd><kbd>→</kbd> длина",
+      op:"Произносимый",opd:"Легче читать и вводить, но слабее в пересчёте на символ",
+      minMsg:"Минимум 8 символов: более короткий пароль ненадёжен",maxMsg:"Максимум 128 символов",
+      nocrypto:"В этом браузере нет безопасного генератора случайных чисел (crypto.getRandomValues), поэтому пароль создать нельзя. Обновите браузер или откройте страницу в другом.",
+      local:"Ничего не отправляется в сеть",copy:"Копировать",copied:"Скопировано",hide:"Скрыть пароль",show:"Показать пароль",
+      weak:"Слабый",medium:"Средний",strong:"Надёжный",bits:"бит",empty:"Выберите хотя бы один набор символов",uniq:"Для режима без повторов нужно минимум {n} символов (доступно {m})",
+      toDark:"Включить тёмную тему",toLight:"Включить светлую тему",newpw:"Новый пароль, {n} симв."}
+  };
+  var lang="en",theme="light";
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function t(k,p){
+    var s=(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
+    if(p)for(var x in p)s=s.replace("{"+x+"}",p[x]);
+    return s;
+  }
+
+  /* ---------- state ---------- */
+  var BASE={lower:"abcdefghijklmnopqrstuvwxyz",upper:"ABCDEFGHIJKLMNOPQRSTUVWXYZ",digits:"0123456789",syms:"!@#$%^&*()-_=+[]{};:,.?"};
+  var SIMPLE_SYMS="!@#$%^&*_-+=",SIMILAR=/[0Oo1lI]/g;
+  var KEYS=["lower","upper","digits","syms"];
+  var OPTS=["optUnique","optNoAdj","optNoSimilar","optSimpleSyms","optPron","optStartLetter"];
+  var EYE_SHOW='<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>';
+  var EYE_HIDE='<path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>';
+  var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>';
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>';
+  var COPY=$("copy").innerHTML;
+  var CHECK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+  var current="",hidden=false,emptyMsg=null,lastBits=null;
+  var IS_MAC=/mac|iphone|ipad|ipod/i.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||"");
+  var HAS_CRYPTO=!!(window.crypto&&typeof window.crypto.getRandomValues==="function");
+
+  function rnd(n){
+    var m=Math.floor(4294967296/n)*n,a=new Uint32Array(1);
+    do{crypto.getRandomValues(a)}while(a[0]>=m);
+    return a[0]%n;
+  }
+  function on(k){return $(k).getAttribute("aria-pressed")==="true"}
+  function chk(k){return $(k).checked}
+  function updateAdvBadge(){var n=OPTS.filter(chk).length;$("advCount").textContent=n?n:""}
+
+  function getPools(){
+    var noSim=chk("optNoSimilar"),simple=chk("optSimpleSyms"),res={};
+    KEYS.forEach(function(k){
+      if(!on(k))return;
+      var s=k==="syms"&&simple?SIMPLE_SYMS:BASE[k];
+      if(noSim)s=s.replace(SIMILAR,"");
+      if(s.length)res[k]=s;
+    });
+    return res;
+  }
+
+  /* ---------- rendering (the password lives in `current`, the DOM only shows dots when hidden) ---------- */
+  /* visual state of the password field is driven by data attributes: data-mask, data-empty, data-err */
+  function pwState(s){
+    var el=$("pw");
+    ["mask","empty","err"].forEach(function(k){el.toggleAttribute("data-"+k,s.indexOf(k)>-1)});
+  }
+  function render(){
+    var el=$("pw");
+    el.textContent="";
+    pwState(hidden?"mask":"");
+    if(hidden){
+      el.textContent="•".repeat(current.length);
+      el.scrollLeft=0;updateFade();
+      return;
+    }
+    var f=document.createDocumentFragment();
+    for(var i=0;i<current.length;i++){
+      var c=current.charAt(i),s=document.createElement("span");
+      if(c>="0"&&c<="9")s.className="text-digit";
+      else if(BASE.syms.indexOf(c)>-1)s.className="text-sym";
+      s.textContent=c;
+      f.appendChild(s);
+    }
+    el.appendChild(f);
+    el.scrollLeft=0;updateFade();
+  }
+  function updateFade(){
+    var el=$("pw"),max=el.scrollWidth-el.clientWidth;
+    el.classList.toggle("fade-r",max>1&&el.scrollLeft<max-1);
+    el.classList.toggle("fade-l",el.scrollLeft>1);
+  }
+
+  function setEmpty(msg){
+    current="";emptyMsg=msg;lastBits=null;
+    var el=$("pw");
+    pwState(msg.err?"empty err":"empty");
+    el.textContent=t(msg.k,msg.p);
+    updateFade();
+    $("gen").disabled=true;$("copy").disabled=true;$("mask").disabled=true;
+    $("bar").style.width="0%";$("lvl").textContent="—";$("ent").textContent="";
+  }
+
+  var CONS="bcdfghjklmnprstvwz",VOW="aeiou";
+  function lgC(n,k){var r=0;for(var i=1;i<=k;i++)r+=Math.log2((n-k+i)/i);return r}
+  function genPron(len,poolMap){
+    var lowerOn=!!poolMap.lower,upperOn=!!poolMap.upper;
+    if(!lowerOn&&!upperOn)return null; /* needs letters */
+    var noSim=chk("optNoSimilar"),C=noSim?CONS.replace(SIMILAR,""):CONS,V=noSim?VOW.replace(SIMILAR,""):VOW;
+    var sp=poolMap.syms||"",hasD=!!poolMap.digits,hasS=sp.length>0;
+    /* random number of digits / symbols (at least one of each enabled kind), random positions, never first */
+    var dMax=hasD?Math.max(2,Math.ceil(len*.2)):0,sMax=hasS?(len>=12?2:1):0;
+    var d=hasD?1+rnd(dMax):0,sc=hasS?1+rnd(sMax):0,k=d+sc,bits=0,i,j,tmp;
+    if(hasD)bits+=Math.log2(dMax);
+    if(hasS)bits+=Math.log2(sMax);
+    var slots=[],pos=[],kinds=[],extra={};
+    for(i=1;i<len;i++)slots.push(i);
+    for(i=0;i<k;i++)pos.push(slots.splice(rnd(slots.length),1)[0]);
+    for(i=0;i<d;i++)kinds.push("d");
+    for(i=0;i<sc;i++)kinds.push("s");
+    for(i=kinds.length-1;i>0;i--){j=rnd(i+1);tmp=kinds[i];kinds[i]=kinds[j];kinds[j]=tmp}
+    for(i=0;i<k;i++)extra[pos[i]]=kinds[i]==="d"?String(rnd(10)):sp[rnd(sp.length)];
+    if(k)bits+=lgC(len-1,k)+lgC(k,d)+d*Math.log2(10)+(hasS?sc*Math.log2(sp.length):0);
+    /* letters fill the remaining slots, always consonant-vowel-consonant... */
+    var out=[],li=0;
+    for(i=0;i<len;i++){
+      if(extra[i]!==undefined){out.push(extra[i]);continue}
+      var isC=li%2===0,set=isC?C:V,ch=set[rnd(set.length)];
+      bits+=Math.log2(set.length);
+      if(upperOn&&!lowerOn)ch=ch.toUpperCase();
+      else if(upperOn&&isC){if(rnd(2))ch=ch.toUpperCase();bits+=1}
+      out.push(ch);li++;
+    }
+    return {str:out.join(""),bits:bits};
+  }
+
+  function generate(){
+    if(!HAS_CRYPTO){setEmpty({k:"nocrypto",err:1});return}
+    var len=+$("len").value,poolMap=getPools(),activeKeys=Object.keys(poolMap);
+    if(!activeKeys.length){setEmpty({k:"empty"});return}
+    var all=activeKeys.map(function(k){return poolMap[k]}).join("");
+    var pron=chk("optPron");
+    var unique=chk("optUnique")&&!pron,noAdj=chk("optNoAdj")&&!pron,startLetter=chk("optStartLetter");
+    if(unique&&all.length<len){setEmpty({k:"uniq",p:{n:len,m:all.length}});return}
+
+    emptyMsg=null;
+    $("gen").disabled=false;$("copy").disabled=false;$("mask").disabled=false;
+
+    var pr=pron?genPron(len,poolMap):null;
+    if(pr){
+      current=pr.str;render();lastBits=pr.bits;updateStrength();
+      $("status").textContent=t("newpw",{n:len});
+      return;
+    }
+
+    var letters=(poolMap.lower||"")+(poolMap.upper||""),out=[],i,j,tmp,idx;
+
+    if(unique){
+      var avail=all.split(""),required=[];
+      activeKeys.forEach(function(k){var p=poolMap[k];required.push(p[rnd(p.length)])});
+      if(startLetter&&letters.length){
+        var fi=required.findIndex(function(c){return letters.indexOf(c)>-1});
+        var fc=fi>-1?required.splice(fi,1)[0]:letters[rnd(letters.length)];
+        out.push(fc);avail.splice(avail.indexOf(fc),1);
+      }
+      required.forEach(function(c){
+        var x=avail.indexOf(c);
+        if(x>-1&&out.length<len){out.push(c);avail.splice(x,1)}
+      });
+      while(out.length<len){idx=rnd(avail.length);out.push(avail[idx]);avail.splice(idx,1)}
+      var s0=startLetter&&letters.length?1:0;
+      for(i=out.length-1;i>s0;i--){j=s0+rnd(i-s0+1);tmp=out[i];out[i]=out[j];out[j]=tmp}
+    }else{
+      var req=[];
+      activeKeys.forEach(function(k){var p=poolMap[k];req.push(p[rnd(p.length)])});
+      if(startLetter&&letters.length){
+        var li=req.findIndex(function(c){return letters.indexOf(c)>-1});
+        out.push(li>-1?req.splice(li,1)[0]:letters[rnd(letters.length)]);
+      }
+      req.forEach(function(c){if(out.length<len)out.push(c)});
+      while(out.length<len){
+        var c=all[rnd(all.length)];
+        if(noAdj&&all.length>1&&out.length&&c===out[out.length-1])continue;
+        out.push(c);
+      }
+      var s1=startLetter&&letters.length?1:0;
+      for(i=out.length-1;i>s1;i--){j=s1+rnd(i-s1+1);tmp=out[i];out[i]=out[j];out[j]=tmp}
+      if(noAdj&&all.length>1){
+        for(var k=1;k<out.length;k++){
+          if(out[k]===out[k-1]){
+            var cand=all.split("").filter(function(ch){return ch!==out[k-1]&&ch!==out[k+1]});
+            if(cand.length)out[k]=cand[rnd(cand.length)];
+          }
+        }
+      }
+    }
+
+    current=out.join("");
+    render();
+    lastBits=unique?Math.log2(all.length)*len:Math.log2(noAdj&&all.length>1?all.length-1:all.length)*len;
+    updateStrength();
+    $("status").textContent=t("newpw",{n:len});
+  }
+
+  function updateStrength(){
+    if(lastBits===null)return;
+    var b=lastBits,k=b<50?"weak":b<80?"medium":"strong";
+    $("bar").style.width=Math.min(100,b/MAX*100)+"%";
+    $("bar").style.background=b<50?"var(--red)":b<80?"var(--amber)":"var(--green)";
+    $("lvl").textContent=t(k);
+    $("ent").textContent="≈ "+Math.round(b)+" "+t("bits");
+  }
+
+  function setPct(){$("len").style.setProperty("--pct",((+$("len").value-MIN)/(MAX-MIN)*100)+"%")}
+
+  /* ---------- hide / show (dots) ---------- */
+  function syncMaskButton(){
+    var btn=$("mask"),label=hidden?t("show"):t("hide");
+    btn.setAttribute("aria-pressed",String(hidden)); /* aria-pressed: variant styles the active state */
+    btn.setAttribute("aria-label",label);btn.title=label;
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+(hidden?EYE_SHOW:EYE_HIDE)+'</svg>';
+  }
+  $("mask").addEventListener("click",function(){
+    if(!current)return;
+    hidden=!hidden;
+    syncMaskButton();
+    render();
+  });
+
+  /* ---------- theme ---------- */
+  function applyTheme(th,save){
+    var root=document.documentElement;
+    root.classList.add("no-anim"); /* switch instantly: no colour transitions */
+    theme=th;
+    root.setAttribute("data-theme",th);
+    var b=$("theme"),label=th==="dark"?t("toLight"):t("toDark");
+    b.innerHTML=th==="dark"?SUN:MOON;
+    b.setAttribute("aria-label",label);b.title=label;
+    void getComputedStyle(document.body).backgroundColor; /* flush styles while transitions are off */
+    root.classList.remove("no-anim");
+    if(save)store("pg-theme",th);
+  }
+  $("theme").addEventListener("click",function(){applyTheme(theme==="dark"?"light":"dark",true)});
+
+  /* ---------- language ---------- */
+  function applyLang(l,save){
+    lang=I18N[l]?l:"en";
+    document.documentElement.lang=lang;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(n){n.textContent=t(n.getAttribute("data-i18n"))});
+    $("hint").innerHTML=t("hint",{key:(IS_MAC?"<kbd>⌘</kbd>":"<kbd>Ctrl</kbd>")+'<span class="mx-1 opacity-70">+</span><kbd>C</kbd>'});
+    $("toast").textContent=t("copied");
+    $("copy").title=t("copy");$("copy").setAttribute("aria-label",t("copy"));
+    syncMaskButton();
+    applyTheme(theme,false);
+    if(emptyMsg)$("pw").textContent=t(emptyMsg.k,emptyMsg.p);
+    updateStrength();
+    if(save)store("pg-lang",lang);
+  }
+
+  /* ---------- controls ---------- */
+  function clampLen(v){v=Math.round(+v);return isNaN(v)?null:Math.min(MAX,Math.max(MIN,v))}
+  function setLen(v){
+    var n=clampLen(v);if(n===null)return;
+    $("len").value=n;$("lenNum").value=n;
+    $("lenMinus").toggleAttribute("data-lim",n<=MIN);$("lenPlus").toggleAttribute("data-lim",n>=MAX);
+    setPct();generate();saveSettings();
+  }
+  $("len").addEventListener("input",function(){setLen(this.value)});
+  var msgT,holdT,holdI;
+  function showLenMsg(kind){
+    var el=$("lenMsg");
+    el.textContent=t(kind==="min"?"minMsg":"maxMsg");
+    el.hidden=false;
+    clearTimeout(msgT);
+    msgT=setTimeout(function(){el.hidden=true},MSG_MS);
+  }
+  function stepLen(d){
+    var n=+$("len").value+d;
+    if(n<MIN){showLenMsg("min");return false}
+    if(n>MAX){showLenMsg("max");return false}
+    setLen(n);return true;
+  }
+  function stopHold(){clearTimeout(holdT);clearInterval(holdI)}
+  function bindHold(id,d){
+    var b=$(id);
+    b.addEventListener("pointerdown",function(e){
+      if(e.button>0)return;
+      stopHold();
+      if(!stepLen(d))return;
+      holdT=setTimeout(function(){holdI=setInterval(function(){if(!stepLen(d))stopHold()},HOLD_RATE)},HOLD_DELAY);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){b.addEventListener(ev,stopHold)});
+    b.addEventListener("click",function(e){if(e.detail===0)stepLen(d)}); /* keyboard activation only; mouse/touch handled above */
+    b.addEventListener("contextmenu",function(e){e.preventDefault()});
+  }
+  bindHold("lenMinus",-1);bindHold("lenPlus",1);
+  window.addEventListener("blur",stopHold);
+  $("lenNum").addEventListener("input",function(){
+    var n=+this.value;
+    if(this.value!==""&&n>=MIN&&n<=MAX)setLen(n); /* generate live only for valid numbers while typing */
+  });
+  $("lenNum").addEventListener("change",function(){
+    var raw=this.value===""?+$("len").value:+this.value;
+    if(raw<MIN)showLenMsg("min");else if(raw>MAX)showLenMsg("max");
+    setLen(raw);
+  });
+
+  KEYS.forEach(function(k){
+    $(k).addEventListener("click",function(){
+      var next=on(k)?"false":"true";
+      if(next==="false"&&KEYS.filter(on).length===1)return; /* keep at least one set */
+      this.setAttribute("aria-pressed",next);
+      generate();saveSettings();
+    });
+  });
+
+  /* the panel opens through aria-expanded (peer-aria-expanded: variant in the markup) */
+  $("advBtn").addEventListener("click",function(){
+    var open=this.getAttribute("aria-expanded")==="true";
+    this.setAttribute("aria-expanded",String(!open));
+  });
+
+  OPTS.forEach(function(id){
+    $(id).addEventListener("change",function(){
+      if(id==="optUnique"&&this.checked)$("optNoAdj").checked=false;
+      if(id==="optNoAdj"&&this.checked)$("optUnique").checked=false;
+      if(id==="optPron")syncPron();
+      updateAdvBadge();generate();saveSettings();
+    });
+  });
+
+  $("gen").addEventListener("click",generate);
+
+  document.addEventListener("keydown",function(e){
+    if(e.altKey)return;
+    var tag=document.activeElement.tagName;
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return; /* sliders and fields keep their own keys */
+    var c=e.code;
+    if(c==="KeyC"&&(IS_MAC?e.metaKey:e.ctrlKey)&&!e.shiftKey){
+      /* Cmd+C on Mac, Ctrl+C elsewhere: copy the password, unless the person selected other text on the page */
+      var sel=window.getSelection?window.getSelection():null;
+      if(sel&&String(sel)&&!(sel.anchorNode&&$("pw").contains(sel.anchorNode)))return;
+      if(!current)return;
+      e.preventDefault();
+      if(!e.repeat)copyPw();
+      return;
+    }
+    if(e.ctrlKey||e.metaKey)return; /* other browser shortcuts stay untouched */
+    if(c==="Space"){if(tag==="BUTTON")return;e.preventDefault();generate()}
+    else if(c==="KeyH"){if(!e.repeat&&!$("mask").disabled)$("mask").click()}
+    else if(c==="ArrowLeft"||c==="ArrowDown"){e.preventDefault();stepLen(-1)}
+    else if(c==="ArrowRight"||c==="ArrowUp"){e.preventDefault();stepLen(1)}
+  });
+
+  /* ---------- copy ---------- */
+  var timer;
+  function copyPw(){
+    var txt=current;if(!txt)return;
+    var b=$("copy"),box=$("box"),toast=$("toast");
+    function done(){
+      b.innerHTML=CHECK;
+      b.setAttribute("data-done","");box.setAttribute("data-copied","");toast.setAttribute("data-show","");
+      try{if(navigator.vibrate)navigator.vibrate(15)}catch(e){}
+      clearTimeout(timer);
+      timer=setTimeout(function(){
+        b.innerHTML=COPY;
+        b.removeAttribute("data-done");box.removeAttribute("data-copied");toast.removeAttribute("data-show");
+      },TOAST_MS);
+    }
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done()}catch(e){}
+      document.body.removeChild(ta);
+    }
+    try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(e){fallback()}
+  }
+  $("pw").addEventListener("wheel",function(e){
+    if(!current||this.scrollWidth<=this.clientWidth)return;
+    var d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+    if(!d)return;
+    e.preventDefault();
+    this.scrollLeft+=d;
+  },{passive:false});
+  $("pw").addEventListener("scroll",updateFade);
+  window.addEventListener("resize",updateFade);
+  $("pw").addEventListener("click",copyPw);
+  $("copy").addEventListener("click",copyPw);
+
+  /* ---------- saved settings (length, sets, options; never the password) ---------- */
+  function saveSettings(){
+    var d={len:+$("len").value,sets:{},opts:{}};
+    KEYS.forEach(function(k){d.sets[k]=on(k)});
+    OPTS.forEach(function(o){d.opts[o]=chk(o)});
+    store("pg-settings",JSON.stringify(d));
+  }
+  function loadSettings(){
+    var d=null;
+    try{d=JSON.parse(load("pg-settings"))}catch(e){}
+    if(!d||typeof d!=="object")return;
+    if(d.sets&&KEYS.some(function(k){return d.sets[k]===true})){
+      KEYS.forEach(function(k){$(k).setAttribute("aria-pressed",String(d.sets[k]===true))});
+    }
+    if(d.opts){
+      OPTS.forEach(function(o){if(d.opts[o]!==undefined)$(o).checked=d.opts[o]===true});
+      if($("optUnique").checked&&$("optNoAdj").checked)$("optNoAdj").checked=false;
+    }
+    var n=clampLen(d.len);
+    if(n!==null){$("len").value=n;$("lenNum").value=n}
+  }
+
+  /* ---------- pronounceable: unique / adjacent options do not apply (dimming comes from has-[:disabled]) ---------- */
+  function syncPron(){
+    var p=chk("optPron");
+    ["optUnique","optNoAdj"].forEach(function(id){
+      if(p)$(id).checked=false;
+      $(id).disabled=p;
+    });
+  }
+
+  /* ---------- init ---------- */
+  var savedTheme=load("pg-theme");
+  var dark=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches;
+  theme=savedTheme==="dark"||savedTheme==="light"?savedTheme:(dark?"dark":"light");
+  applyLang(document.documentElement.lang,false);
+  loadSettings();
+  syncPron();
+  updateAdvBadge();
+  setLen($("len").value);
+})();
+</script>
+</body>
+</html>

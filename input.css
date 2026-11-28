@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{--bg:#f4f6f9;--surface:rgba(255,255,255,.94);--sub:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--border2:#cbd5e1;--track:#e2e8f0;--hover:#e2e8f0;--primary:#2563eb;--primary-h:#1d4ed8;--pl:#eff6ff;--pb:#bfdbfe;--green:#10b981;--amber:#f59e0b;--red:#ef4444;--digit:#2563eb;--sym:#e11d48;--cbg:#f0fdf4;--cb:#a7f3d0;--cok:#ecfdf5;--shape:rgba(100,116,139,.16);--off:#cbd5e1;--inv:#0f172a;--inv-fg:#fff;color-scheme:light}
+:root[data-theme=dark]{--bg:#0a0a0a;--surface:rgba(23,23,23,.94);--sub:#1a1a1a;--text:#ededed;--muted:#a3a3a3;--border:#2c2c2c;--border2:#404040;--track:#2c2c2c;--hover:#2c2c2c;--primary:#3b82f6;--primary-h:#2563eb;--pl:rgba(59,130,246,.15);--pb:rgba(59,130,246,.4);--digit:#60a5fa;--sym:#fb7185;--cbg:rgba(16,185,129,.12);--cb:rgba(16,185,129,.4);--cok:rgba(16,185,129,.15);--shape:rgba(255,255,255,.07);--off:#404040;--inv:#e5e7eb;--inv-fg:#0f172a;color-scheme:dark}
+@layer base{
+  button:focus-visible,input:focus-visible{@apply outline outline-2 outline-offset-2 outline-primary}
+  .no-anim,.no-anim *,.no-anim *::before,.no-anim *::after{transition:none!important}
+}
+@layer components{
+  /* icon buttons (copy, hide, theme) */
+  .icon-btn{@apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted transition-colors enabled:hover:bg-hover enabled:hover:text-fg enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 aria-pressed:bg-tint aria-pressed:text-primary data-[done]:!bg-ok-soft data-[done]:!text-ok}
+  .icon-btn svg{@apply h-5 w-5}
+  /* falling background symbols */
+  .shape{@apply absolute -bottom-24 animate-float select-none font-mono font-bold leading-none text-shape motion-reduce:hidden}
+  /* switch */
+  .toggle{@apply absolute inset-0 rounded-full bg-off transition-colors}
+  .toggle::before{content:"";@apply absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform}
+  input:checked+.toggle{@apply bg-primary}
+  input:checked+.toggle::before{@apply translate-x-4}
+  input:focus-visible+.toggle{@apply outline outline-2 outline-offset-2 outline-primary}
+  /* range slider (pseudo-elements) */
+  .range{@apply h-6 w-full cursor-pointer appearance-none bg-transparent}
+  .range::-webkit-slider-runnable-track{@apply h-1 rounded-full;background:linear-gradient(to right,var(--primary) var(--pct,12%),var(--track) var(--pct,12%))}
+  .range::-moz-range-track{@apply h-1 rounded-full bg-track}
+  .range::-moz-range-progress{@apply h-1 rounded-full bg-primary}
+  .range::-webkit-slider-thumb{@apply -mt-2 h-5 w-5 appearance-none rounded-full border-2 border-primary bg-white shadow-md}
+  .range::-moz-range-thumb{@apply h-5 w-5 rounded-full border-2 border-primary bg-white shadow-md}
+  /* fade at the edges of a long password */
+  .fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent)}
+  .fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2rem);mask-image:linear-gradient(90deg,transparent,#000 2rem)}
+  .fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 2rem,#000 calc(100% - 2rem),transparent);mask-image:linear-gradient(90deg,transparent,#000 2rem,#000 calc(100% - 2rem),transparent)}
+}
